@@ -1,0 +1,24 @@
+# 环境变量
+.env
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+dist/
+
+# 数据库
+*.db
+
+# IDE
+.idea/
+
+# 虚拟环境
+venv/
+
+# Node
+node_modules/
+
+# Chroma 向量库 (旧数据文件夹，非 db 模块)
+chroma_db/

@@ -1,0 +1,81 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: #30363d transparent;
+  }
+
+  *::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  *::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  *::-webkit-scrollbar-thumb {
+    background-color: #30363d;
+    border-radius: 3px;
+  }
+
+  body {
+    @apply bg-surface text-text-primary;
+  }
+}
+
+@layer components {
+  .markdown-body h1 {
+    @apply text-xl font-semibold mb-3 mt-4 text-text-primary;
+  }
+  .markdown-body h2 {
+    @apply text-lg font-semibold mb-2 mt-3 text-text-primary;
+  }
+  .markdown-body h3 {
+    @apply text-base font-semibold mb-2 mt-3 text-text-primary;
+  }
+  .markdown-body p {
+    @apply mb-2 leading-relaxed;
+  }
+  .markdown-body ul {
+    @apply list-disc pl-5 mb-2 space-y-1;
+  }
+  .markdown-body ol {
+    @apply list-decimal pl-5 mb-2 space-y-1;
+  }
+  .markdown-body li {
+    @apply text-text-primary;
+  }
+  .markdown-body strong {
+    @apply font-semibold text-text-primary;
+  }
+  .markdown-body code {
+    @apply bg-surface-overlay px-1.5 py-0.5 rounded text-sm font-mono text-primary;
+  }
+  .markdown-body pre {
+    @apply bg-surface-overlay rounded-lg p-4 mb-3 overflow-x-auto border border-surface-border;
+  }
+  .markdown-body pre code {
+    @apply bg-transparent p-0 text-text-primary;
+  }
+  .markdown-body blockquote {
+    @apply border-l-2 border-primary pl-4 my-2 text-text-secondary italic;
+  }
+  .markdown-body a {
+    @apply text-primary hover:text-primary-hover underline;
+  }
+  .markdown-body table {
+    @apply w-full border-collapse mb-3;
+  }
+  .markdown-body th {
+    @apply border border-surface-border px-3 py-2 text-left font-semibold bg-surface-raised;
+  }
+  .markdown-body td {
+    @apply border border-surface-border px-3 py-2;
+  }
+  .markdown-body hr {
+    @apply border-surface-border my-4;
+  }
+}
