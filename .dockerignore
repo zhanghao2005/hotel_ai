@@ -1,0 +1,29 @@
+# Python
+hotel_ai_backend/venv/
+hotel_ai_backend/__pycache__/
+**/*.pyc
+**/*.pyo
+
+# Node
+hotel_ai_frontend/node_modules/
+hotel_ai_frontend/dist/
+
+# Git
+.git/
+.gitignore
+
+# Env
+.env
+.env.production
+.env.local
+
+# IDE
+.idea/
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# DB
+*.db
