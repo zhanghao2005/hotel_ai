@@ -4,7 +4,7 @@ WORKDIR /app
 
 # 安装依赖
 COPY hotel_ai_backend/requirements.txt .
-RUN pip install --no-cache-dir -r requirements.txt
+RUN pip install --no-cache-dir -i https://mirrors.aliyun.com/pypi/simple/ -r requirements.txt
 
 # 复制后端代码
 COPY hotel_ai_backend/ .

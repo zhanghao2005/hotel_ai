@@ -9,6 +9,7 @@ class SendCodeResponse(BaseModel):
     success: bool
     message: str
     phone: str = ""
+    code: str = ""
 
 
 class VerifyCodeRequest(BaseModel):

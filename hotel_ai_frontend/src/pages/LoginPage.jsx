@@ -7,6 +7,7 @@ export default function LoginPage() {
   const [step, setStep] = useState("phone");
   const [phone, setPhone] = useState("");
   const [code, setCode] = useState("");
+  const [sentCode, setSentCode] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
 
@@ -17,6 +18,7 @@ export default function LoginPage() {
     try {
       const res = await sendCode(phone);
       if (res.data.success) {
+        setSentCode(res.data.code || "");
         setStep("code");
       } else {
         setError(res.data.message);
@@ -88,6 +90,12 @@ export default function LoginPage() {
               <p className="text-sm text-text-secondary mb-3">
                 验证码已发送至 <span className="text-text-primary">{phone}</span>
               </p>
+              {sentCode && (
+                <div className="mb-3 bg-primary/5 border border-primary/20 rounded-xl px-4 py-3 text-center">
+                  <span className="text-xs text-text-secondary">验证码</span>
+                  <p className="text-2xl font-bold text-primary tracking-[0.3em] mt-1">{sentCode}</p>
+                </div>
+              )}
               <label className="block text-sm text-text-secondary mb-2">验证码</label>
               <input
                 type="text"
@@ -123,7 +131,7 @@ export default function LoginPage() {
         </div>
 
         <p className="text-xs text-text-muted text-center mt-6">
-          开发环境：验证码打印在服务器控制台中
+          云栖智慧酒店 AI 前台工作台 v1.0
         </p>
       </div>
     </div>

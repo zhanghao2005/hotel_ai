@@ -11,6 +11,8 @@ export default function useWorkspace() {
   const { commands, rooms, bookings, loading, operationStatus } = useWorkspaceState();
   const dispatch = useWorkspaceDispatch();
   const sessionIdRef = useRef(null); // 保持会话上下文（确认流程需要）
+  const loadingRef = useRef(loading); // 避免 useCallback 闭包捕获过时的 loading
+  loadingRef.current = loading;
 
   // 首次加载数据
   useEffect(() => {
@@ -49,7 +51,7 @@ export default function useWorkspace() {
 
   const send = useCallback(async (text) => {
     const trimmed = text.trim();
-    if (!trimmed || loading) return;
+    if (!trimmed || loadingRef.current) return;
 
     dispatch({ type: Actions.SET_LOADING, payload: true });
     dispatch({ type: Actions.SET_INTENT, payload: null });
@@ -82,7 +84,8 @@ export default function useWorkspace() {
       if (data.operation_status === "success") {
         refreshData();
       }
-    } catch {
+    } catch (e) {
+      console.error("[Workspace] 指令执行失败:", e);
       dispatch(
         addCommand(
           { content: trimmed, role: "user" },
@@ -92,7 +95,7 @@ export default function useWorkspace() {
     } finally {
       dispatch({ type: Actions.SET_LOADING, payload: false });
     }
-  }, [loading, dispatch]);
+  }, [dispatch, refreshData]);
 
   return { commands, rooms, bookings, loading, operationStatus, send, refreshData };
 }

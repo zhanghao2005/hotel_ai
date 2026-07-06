@@ -4,19 +4,24 @@ import { getAuditLogs } from "../../services/api";
 export default function ResultPanel() {
   const [logs, setLogs] = useState([]);
   const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
 
   useEffect(() => {
     loadLogs();
-    const timer = setInterval(loadLogs, 3000);  // 3 秒轮询，近实时
+    const timer = setInterval(loadLogs, 10000);  // 10 秒轮询，减少请求频率
     return () => clearInterval(timer);
   }, []);
 
   async function loadLogs() {
     setLoading(true);
+    setError("");
     try {
       const res = await getAuditLogs({ page_size: 10 });
       setLogs(res.data.items || []);
-    } catch {} finally {
+    } catch (e) {
+      console.error("[ResultPanel] 操作日志加载失败:", e);
+      setError("加载失败，点击刷新重试");
+    } finally {
       setLoading(false);
     }
   }
@@ -44,7 +49,9 @@ export default function ResultPanel() {
 
       <div className="flex-1 overflow-y-auto p-2">
         {logs.length === 0 ? (
-          <p className="text-xs text-text-muted text-center py-8">暂无操作记录</p>
+          <p className="text-xs text-text-muted text-center py-8">
+            {error || (loading ? "加载中..." : "暂无操作记录")}
+          </p>
         ) : (
           <div className="space-y-1.5">
             {logs.map((log) => (

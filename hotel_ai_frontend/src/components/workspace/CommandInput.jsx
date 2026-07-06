@@ -23,6 +23,7 @@ export default function CommandInput({ onSend, loading }) {
           type="text"
           value={input}
           onChange={(e) => setInput(e.target.value)}
+          onKeyDown={(e) => { if (e.key === "Enter") handleSubmit(); }}
           className="flex-1 bg-surface border border-surface-border rounded-xl px-4 py-2.5 text-sm text-text-primary placeholder:text-text-muted focus:outline-none focus:border-primary/50"
           placeholder="输入前台指令，如：给张浩办理301入住"
           disabled={loading}

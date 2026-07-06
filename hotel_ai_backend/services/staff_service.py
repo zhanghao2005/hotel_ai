@@ -36,12 +36,7 @@ class StaffService:
         self.db.add(vc)
         self.db.commit()
 
-        # 开发环境：打印验证码到控制台
-        logger.info("=" * 50)
-        logger.info("验证码: %s → %s (有效期至 %s)", phone, code, expiry.strftime("%H:%M:%S"))
-        logger.info("=" * 50)
-
-        return {"success": True, "message": "验证码已发送", "phone": phone}
+        return {"success": True, "message": "验证码已发送", "phone": phone, "code": code}
 
     def verify_code(self, phone: str, code: str, ip_address: str = "") -> dict:
         """校验验证码并创建会话。"""
